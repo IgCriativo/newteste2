@@ -1,0 +1,64 @@
+RELATÓRIO DE ARQUITETURA E ESTRATÉGIA - PROJETO CARLOS ANDRÉ (V5.0)
+
+1. ARQUITETURA DE DESIGN E EXPERIÊNCIA (UI/UX)
+
+   O projeto evoluiu para um padrão de "Digital Magazine Luxury", focado em equilíbrio visual e imersão:
+   
+   A) Regra Global de Respiro (Clean Space):
+      - Implementação de um limitador de conteúdo a 80% da viewport (index.html).
+      - Justificativa: Evita o estiramento de elementos em monitores ultra-wide, mantendo a leitura centralizada e elegante, simulando o layout de catálogos de luxo físicos.
+   
+   B) Componentes de Impacto (100vw):
+      - O carrossel "Manifesto de Luxo" rompe a regra dos 80% para ocupar 100% da largura da tela.
+      - Justificativa: Cria um contraste visual que sinaliza mudança de seção e utiliza imagens em alta definição para envolver emocionalmente o usuário.
+
+   C) Navegação de Destinos (Carousel Horizontal):
+      - Substituição do grid estático por uma linha única de bairros com scroll lateral suave.
+      - Justificativa: Permite exibir infinitas localizações sem "poluir" verticalmente a Home, mantendo o foco no Minimalismo.
+
+2. GOVERNANÇA, SEGURANÇA E RASTREABILIDADE
+git init
+   A gestão administrativa foi elevada para um padrão de conformidade de auditoria:
+
+   A) Audit Logs Nominais:
+      - O sistema agora mapeia ações diretamente para o "Nome" do usuário na tabela admin_users (Supabase).
+      - Rastreabilidade: Filtros de busca integrados permitem identificar instantaneamente quem cadastrou, editou ou deletou um ativo, aumentando a transparência operacional.
+   
+   B) Gestão de Acessos:
+      - Diferenciação entre 'Super Admin' (estratégico) e 'Editor' (operacional).
+      - Bloqueio de funções sensíveis (Database Setup) para usuários de nível baixo.
+
+3. MOTOR DE MARKETING E CRM (FEATURES DINÂMICAS)
+
+   O aplicativo funciona como um "vendedor silencioso" altamente dinâmico:
+
+   A) Top Ofertas (Destaque Estratégico):
+      - Flag "Top Offer" disponível no cadastro que ativa bordas exclusivas e tags de "Oportunidade" (Flame icon).
+   
+   B) Tags Automatizadas:
+      - Sistema de inteligência simples que identifica palavras-chave (ex: "areia", "mar") para aplicar automaticamente a tag "Pé na Areia" nos cards.
+
+   C) Analytics de Retenção:
+      - Monitoramento real de "Saves" (curtidas) vinculado à identidade do cliente (WhatsApp/Nome), permitindo que o corretor saiba quais ativos estão gerando mais desejo orgânico.
+
+4. INFRAESTRUTURA E CUSTOS (SUPABASE PRODUCTION-READY)
+
+   A) Armazenamento e Performance:
+      - Uso do utilitário `compressImage` para converter uploads em WebP (redução de até 80% no peso do arquivo).
+      - Capacidade: No plano Free do Supabase (1GB), o site suporta ~4.000 fotos otimizadas.
+   
+   B) Banco de Dados:
+      - PostgreSQL robusto com Row Level Security (RLS) garantindo que dados de leads e logs não sejam acessíveis publicamente sem token de autorização.
+
+5. PRECIFICAÇÃO E VALOR DE MERCADO
+
+   O valor deste software no mercado imobiliário de alto padrão é superior a soluções "prontas" (WordPress/Templates):
+
+   - Valor de Licença (Software): R$ 6.000,00 a R$ 12.000,00.
+   - Justificativa: Arquitetura sob medida, carregamento instantâneo (SPA), design focado em conversão de leads qualificados e painel de auditoria militar.
+   
+   - Taxa de Manutenção Recomendada: R$ 350,00/mês.
+     (Suporte a banco de dados, gestão de infraestrutura Supabase e curadoria técnica).
+
+Carlos André | Consultoria Imobiliária Estratégica.
+Documento gerado para fins de orquestração de desenvolvimento.
